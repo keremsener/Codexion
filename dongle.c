@@ -31,3 +31,9 @@ static void release_one_dongle(t_dongle *dongle, t_sim *sim)
     pthread_cond_broadcast(&dongle->cond);
     pthread_mutex_unlock(&dongle->mutex);
 }
+
+static int take_one_dongle(t_dongle *dongle, t_coder *coder)
+{
+    pthread_mutex_lock(&dongle->mutex);
+    heap_push(dongle, coder->id, priority_calculate(coder->sim, coder));
+}
