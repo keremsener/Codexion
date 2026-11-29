@@ -13,3 +13,21 @@ long priority_calculate(t_sim *sim, t_coder *coder)
     }
     return (get_time_ms());
 }
+
+static struct timespec ms_to_timespec(long ms)
+{
+    struct timespec ts;
+
+    ts.tv_sec = ms / 1000;
+    ts.tv_nsec = (ms % 1000) * 1000000L;
+    return (ts);
+}
+
+static void release_one_dongle(t_dongle *dongle, t_sim *sim)
+{
+    pthread_mutex_lock(&dongle->mutex);
+    dongle->is_taken = 0;
+    dongle->available_at = get_time_ms() + sim->cooldown;
+    pthread_cond_broadcast(&dongle->cond);
+    pthread_mutex_unlock(&dongle->mutex);
+}
