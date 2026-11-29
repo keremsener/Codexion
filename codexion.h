@@ -13,6 +13,7 @@ long	get_time_ms(void);
 int	is_sim_over(t_sim *sim);
 void	smart_sleep(long duration_ms, t_sim *sim);
 void	print_status(t_sim *sim, int coder_id, char *status, int is_burnout);
+void heap_push(t_dongle *dongle, int coder_id, long priority);
 
 typedef struct s_sim	t_sim;
 
