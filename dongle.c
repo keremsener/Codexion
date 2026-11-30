@@ -34,6 +34,32 @@ static void release_one_dongle(t_dongle *dongle, t_sim *sim)
 
 static int take_one_dongle(t_dongle *dongle, t_coder *coder)
 {
+    struct timespec ts;
     pthread_mutex_lock(&dongle->mutex);
     heap_push(dongle, coder->id, priority_calculate(coder->sim, coder));
+    while (!is_sim_over(coder->sim))
+    {
+        if (!dongle->is_taken && dongle->heap[0].coder_id == coder->id)
+        {
+            if (get_time_ms() >= dongle->available_at)
+                break;
+            else
+            {
+                ts = ms_to_timespec(dongle->available_at);
+                pthread_cond_timedwait(&dongle->cond, &dongle->mutex, &ts);
+            }
+        }
+        else
+            pthread_cond_wait(&dongle->cond, &dongle->mutex);
+    }
+    if (is_sim_over(coder->sim))
+    {
+        pthread_mutex_lock(&dongle->mutex);
+        return (0);
+    }
+    heap_pop(dongle);
+    dongle->is_taken = 1;
+    pthread_mutex_unlock(&dongle->mutex);
+    print_status(coder->sim, coder->id, "has taken a dongle.", 0);
+    return (1);
 }
