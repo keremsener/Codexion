@@ -54,7 +54,7 @@ static int take_one_dongle(t_dongle *dongle, t_coder *coder)
     }
     if (is_sim_over(coder->sim))
     {
-        pthread_mutex_lock(&dongle->mutex);
+        pthread_mutex_unlock(&dongle->mutex);
         return (0);
     }
     heap_pop(dongle);
