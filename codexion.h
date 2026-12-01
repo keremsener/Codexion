@@ -65,7 +65,7 @@ void	heap_pop(t_dongle *dongle);
 void	release_one_dongle(t_dongle *dongle, t_sim *sim);
 void	wait_for_dongle(t_dongle *dongle, t_coder *coder);
 int		take_dongles(t_coder *coder);
-void	release_dongles(t_coder *coder);,
+void	release_dongles(t_coder *coder);
 void	*coder_routine(void *arg);
 void	*monitor_routine(void *arg);
 
