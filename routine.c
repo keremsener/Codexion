@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "codexion.h"
+#include <unistd.h>
 
 static int	compile_step(t_coder *coder, t_sim *sim)
 {

@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../codexion.h"
+#include <unistd.h>
 
 static long	priority_calculate(t_sim *sim, t_coder *coder)
 {

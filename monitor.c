@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "codexion.h"
+#include <unistd.h>
 
 static void	wake_all_dongles(t_sim *sim)
 {
@@ -82,5 +83,5 @@ void	*monitor_routine(void *arg)
 			return (NULL);
 		usleep(500);
 	}
-	return (NULL);
+	// return (NULL);
 }

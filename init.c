@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "codexion.h"
+#include <stdlib.h>
 
 static int	init_dongles(t_sim *sim)
 {

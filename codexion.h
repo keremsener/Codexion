@@ -1,24 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   codexion.h                                        :+:      :+:    :+:   */
+/*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ksener <ksener@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:37:32 by ksener            #+#    #+#             */
-/*   Updated: 2026/12/02 12:37:35 by ksener           ###   ########.fr       */
+/*   Updated: 2026/12/02 13:00:00 by ksener           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CODEXION_H
 # define CODEXION_H
 
-# include <limits.h>
 # include <pthread.h>
-# include <stdio.h>
-# include <stdlib.h>
-# include <sys/time.h>
-# include <unistd.h>
 
 typedef struct s_sim	t_sim;
 
@@ -80,7 +75,7 @@ void	release_dongles(t_coder *coder);
 void	*coder_routine(void *arg);
 void	*monitor_routine(void *arg);
 int		parse_args(int argc, char *argv[], t_sim *sim);
-int		parse_args(int argc, char *argv[], t_sim *sim);
 int		init_sim(t_sim *sim);
 void	cleanup_sim(t_sim *sim);
+
 #endif

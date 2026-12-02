@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "codexion.h"
+#include <stdlib.h>
 
 static int	is_valid_number(char *str)
 {
@@ -30,7 +31,7 @@ static int	is_valid_number(char *str)
 		if (str[i] < '0' || str[i] > '9')
 			return (-1);
 		res = (res * 10) + (str[i] - '0');
-		if (res > INT_MAX)
+		if (res > 2147483647)
 			return (-1);
 		i++;
 	}

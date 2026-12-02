@@ -11,6 +11,9 @@
 /* ************************************************************************** */
 
 #include "codexion.h"
+#include <stdio.h>
+#include <sys/time.h>
+#include <unistd.h>
 
 long	get_time_ms(void)
 {
