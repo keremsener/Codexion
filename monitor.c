@@ -1,14 +1,14 @@
-/* *********************************************************************** */
-/*                                                                         */
-/*                                                     :::      ::::::::   */
-/* monitor.c                                         :+:      :+:    :+:   */
-/*                                                 +:+ +:+         +:+     */
-/* By: ksener <ksener@student.42kocaeli.com.tr   +#+  +:+       +#+        */
-/*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/11/30 14:30:48 by ksener          #+#    #+#              */
-/* Updated: 2026/11/30 14:45:00 by ksener          ###   ########.fr       */
-/*                                                                         */
-/* *********************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   monitor.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ksener <ksener@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 14:30:48 by ksener            #+#    #+#             */
+/*   Updated: 2026/11/30 14:45:00 by ksener           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "codexion.h"
 
@@ -35,7 +35,8 @@ static int	check_coder_status(t_sim *sim, int i, int *finished)
 			&& sim->coders[i].compile_count >= sim->must_compile);
 	if (done)
 		(*finished)++;
-	if (!done && (get_time_ms() - sim->coders[i].last_compile) >= sim->burnout_time)
+	if (!done && (get_time_ms() - sim->coders[i].last_compile)
+		>= sim->burnout_time)
 	{
 		sim->is_over = 1;
 		pthread_mutex_unlock(&sim->sim_mutex);

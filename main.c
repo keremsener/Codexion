@@ -1,14 +1,14 @@
-/* *********************************************************************** */
-/*                                                                         */
-/*                                                     :::      ::::::::   */
-/* main.c                                            :+:      :+:    :+:   */
-/*                                                 +:+ +:+         +:+     */
-/* By: ksener <ksener@student.42kocaeli.com.tr   +#+  +:+       +#+        */
-/*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/12/02 11:53:20 by ksener          #+#    #+#              */
-/* Updated: 2026/12/02 12:04:02 by ksener          ###   ########.fr       */
-/*                                                                         */
-/* *********************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ksener <ksener@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 11:53:20 by ksener            #+#    #+#             */
+/*   Updated: 2026/12/02 12:04:02 by ksener           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "codexion.h"
 
@@ -26,10 +26,16 @@ static void	join_all(t_sim *sim, pthread_t monitor, int count, int has_mon)
 	}
 }
 
-static int	run_simulation(t_sim *sim)
+static void	stop_simulation(t_sim *sim)
 {
-	pthread_t	monitor;
-	int			i;
+	pthread_mutex_lock(&sim->sim_mutex);
+	sim->is_over = 1;
+	pthread_mutex_unlock(&sim->sim_mutex);
+}
+
+static int	start_coders(t_sim *sim)
+{
+	int	i;
 
 	i = 0;
 	while (i < sim->num_coders)
@@ -37,19 +43,25 @@ static int	run_simulation(t_sim *sim)
 		if (pthread_create(&sim->coders[i].thread, NULL,
 				coder_routine, &sim->coders[i]) != 0)
 		{
-			pthread_mutex_lock(&sim->sim_mutex);
-			sim->is_over = 1;
-			pthread_mutex_unlock(&sim->sim_mutex);
-			join_all(sim, monitor, i, 0);
+			stop_simulation(sim);
+			join_all(sim, 0, i, 0);
 			return (-1);
 		}
 		i++;
 	}
+	return (0);
+}
+
+static int	run_simulation(t_sim *sim)
+{
+	pthread_t	monitor;
+
+	monitor = 0;
+	if (start_coders(sim) == -1)
+		return (-1);
 	if (pthread_create(&monitor, NULL, monitor_routine, sim) != 0)
 	{
-		pthread_mutex_lock(&sim->sim_mutex);
-		sim->is_over = 1;
-		pthread_mutex_unlock(&sim->sim_mutex);
+		stop_simulation(sim);
 		join_all(sim, monitor, sim->num_coders, 0);
 		return (-1);
 	}
