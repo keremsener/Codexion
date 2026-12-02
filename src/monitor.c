@@ -83,5 +83,4 @@ void	*monitor_routine(void *arg)
 			return (NULL);
 		usleep(500);
 	}
-	// return (NULL);
 }

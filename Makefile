@@ -33,23 +33,25 @@ INVERSE			:=	$(ESC)[7m
 # Compilation
 # =========================================
 
+SRC_DIR			=	src
+BUILD_DIR		=	$(SRC_DIR)/build
 NAME			=	codexion
 
 CC				=	cc
 CFLAGS			=	-Wall -Wextra -Werror -pthread
-INCLUDES		=	-I .
+INCLUDES		=	-I $(SRC_DIR)
 
-SRCS			=	main.c \
-					init.c \
-					parse.c \
-					routine.c \
-					monitor.c \
-					heap.c \
-					utils.c \
-					dongles/dongle.c \
-					dongles/utils.c
+SRCS			=	$(SRC_DIR)/main.c \
+					$(SRC_DIR)/init.c \
+					$(SRC_DIR)/parse.c \
+					$(SRC_DIR)/routine.c \
+					$(SRC_DIR)/monitor.c \
+					$(SRC_DIR)/heap.c \
+					$(SRC_DIR)/utils.c \
+					$(SRC_DIR)/dongles/dongle.c \
+					$(SRC_DIR)/dongles/utils.c
 
-OBJS			=	$(SRCS:.c=.o)
+OBJS			=	$(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
 all: $(NAME)
 
@@ -58,9 +60,10 @@ $(NAME): $(OBJS)
 	@printf "$(GREEN) Linking$(RESET)\n"
 	@$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) -o $@
 
-%.o: %.c codexion.h
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(SRC_DIR)/codexion.h
 	@printf "$(DIM)$(BOLD)[$(NAME)]$(RESET)"
 	@printf "$(DIM) Compiling $<$(RESET)\n"
+	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
