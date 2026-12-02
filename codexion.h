@@ -68,5 +68,8 @@ int		take_dongles(t_coder *coder);
 void	release_dongles(t_coder *coder);
 void	*coder_routine(void *arg);
 void	*monitor_routine(void *arg);
-
+int		parse_args(int argc, char *argv[], t_sim *sim);
+int		parse_args(int argc, char *argv[], t_sim *sim);
+int		init_sim(t_sim *sim);
+void	cleanup_sim(t_sim *sim);
 #endif
