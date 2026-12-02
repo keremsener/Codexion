@@ -78,13 +78,13 @@ int	parse_args(int argc, char *argv[], t_sim *sim)
 {
 	if (argc != 9 || check_all_args(argv) == -1)
 		return (-1);
-	sim->num_coders = ft_atoi(argv[1]);
-	sim->burnout_time = ft_atoi(argv[2]);
-	sim->compile_time = ft_atoi(argv[3]);
-	sim->debug_time = ft_atoi(argv[4]);
-	sim->refactor_time = ft_atoi(argv[5]);
-	sim->must_compile = ft_atoi(argv[6]);
-	sim->cooldown = ft_atoi(argv[7]);
+	sim->num_coders = atoi(argv[1]);
+	sim->burnout_time = atoi(argv[2]);
+	sim->compile_time = atoi(argv[3]);
+	sim->debug_time = atoi(argv[4]);
+	sim->refactor_time = atoi(argv[5]);
+	sim->must_compile = atoi(argv[6]);
+	sim->cooldown = atoi(argv[7]);
 	sim->is_edf = scheduler_checker(argv[8]);
 	if (sim->num_coders <= 0 || sim->must_compile < 1
 		|| sim->burnout_time <= 0 || sim->compile_time <= 0

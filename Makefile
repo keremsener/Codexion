@@ -6,7 +6,7 @@
 #    By: ksener <ksener@student.42kocaeli.com.tr    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 12:15:00 by ksener            #+#    #+#              #
-#    Updated: 2026/12/02 12:15:00 by ksener           ###   ########.fr        #
+#    Updated: 2026/12/02 12:57:00 by ksener           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,12 +35,9 @@ INVERSE			:=	$(ESC)[7m
 
 NAME			=	codexion
 
-LIBFT_DIR		=	libft
-LIBFT			=	$(LIBFT_DIR)/libft.a
-
 CC				=	cc
 CFLAGS			=	-Wall -Wextra -Werror -pthread
-INCLUDES		=	-I . -I $(LIBFT_DIR)
+INCLUDES		=	-I .
 
 SRCS			=	main.c \
 					init.c \
@@ -61,7 +58,6 @@ $(NAME): $(OBJS)
 	@printf "$(GREEN) Linking$(RESET)\n"
 	@$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) -o $@
 
-
 %.o: %.c codexion.h
 	@printf "$(DIM)$(BOLD)[$(NAME)]$(RESET)"
 	@printf "$(DIM) Compiling $<$(RESET)\n"
@@ -70,12 +66,10 @@ $(NAME): $(OBJS)
 clean:
 	@printf "$(YELLOW)Cleaning objects$(RESET)\n"
 	@rm -f $(OBJS)
-	@$(MAKE) -s -C $(LIBFT_DIR) clean
 
 fclean: clean
 	@printf "$(RED)Cleaning all$(RESET)\n"
 	@rm -f $(NAME)
-	@$(MAKE) -s -C $(LIBFT_DIR) fclean
 
 re: fclean all
 

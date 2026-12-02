@@ -67,7 +67,6 @@ struct s_sim
 	t_coder			*coders;
 };
 
-int		ft_atoi(const char *str);
 long	get_time_ms(void);
 int		is_sim_over(t_sim *sim);
 void	smart_sleep(long duration_ms, t_sim *sim);
