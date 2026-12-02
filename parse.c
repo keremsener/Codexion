@@ -6,11 +6,13 @@
 /*   By: ksener <ksener@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:21:17 by ksener            #+#    #+#             */
-/*   Updated: 2026/12/02 11:46:00 by ksener           ###   ########.fr       */
+/*   Updated: 2026/11/25 14:55:00 by ksener           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+#include <stdio.h>
+#include <limits.h>
 
 static int	is_valid_number(char *str)
 {
@@ -54,7 +56,7 @@ static int	scheduler_checker(char *str)
 	while (str[i] && choice2[i] && str[i] == choice2[i])
 		i++;
 	if (str[i] == '\0' && choice2[i] == '\0')
-		return (1);
+		return (0);
 	return (-1);
 }
 
@@ -74,22 +76,31 @@ static int	check_all_args(char **argv)
 	return (0);
 }
 
-int	parse_args(int argc, char *argv[], t_sim *sim)
+int	main(int argc, char *argv[])
 {
+	int	number_of_coders;
+	int	time_to_burnout;
+	int	time_to_compile;
+	int	time_to_debug;
+	int	time_to_refactor;
+	int	number_of_compiles_required;
+	int	dongle_cooldown;
+
 	if (argc != 9 || check_all_args(argv) == -1)
-		return (-1);
-	sim->num_coders = ft_atoi(argv[1]);
-	sim->burnout_time = ft_atoi(argv[2]);
-	sim->compile_time = ft_atoi(argv[3]);
-	sim->debug_time = ft_atoi(argv[4]);
-	sim->refactor_time = ft_atoi(argv[5]);
-	sim->must_compile = ft_atoi(argv[6]);
-	sim->cooldown = ft_atoi(argv[7]);
-	sim->is_edf = scheduler_checker(argv[8]);
-	if (sim->num_coders <= 0 || sim->must_compile < 1
-		|| sim->burnout_time <= 0 || sim->compile_time <= 0
-		|| sim->debug_time <= 0 || sim->refactor_time <= 0
-		|| sim->cooldown < 0)
-		return (-1);
+		return (1);
+	number_of_coders = ft_atoi(argv[1]);
+	time_to_burnout = ft_atoi(argv[2]);
+	time_to_compile = ft_atoi(argv[3]);
+	time_to_debug = ft_atoi(argv[4]);
+	time_to_refactor = ft_atoi(argv[5]);
+	number_of_compiles_required = ft_atoi(argv[6]);
+	dongle_cooldown = ft_atoi(argv[7]);
+	if (number_of_coders <= 0 || number_of_compiles_required < 1
+		|| time_to_burnout <= 0 || time_to_compile <= 0
+		|| time_to_debug <= 0 || time_to_refactor <= 0 || dongle_cooldown < 0)
+		return (1);
+	printf("Coders: %d | Burnout: %d | Compiles: %d | Cooldown: %d | Sched: %s\n",
+		number_of_coders, time_to_burnout, number_of_compiles_required,
+		dongle_cooldown, argv[8]);
 	return (0);
 }
