@@ -56,15 +56,11 @@ OBJS			=	$(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(LIBFT) $(OBJS)
+$(NAME): $(OBJS)
 	@printf "$(GREEN)$(BOLD)[$(NAME)]$(RESET)"
 	@printf "$(GREEN) Linking$(RESET)\n"
-	@$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) $(LIBFT) -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) -o $@
 
-$(LIBFT):
-	@printf "$(BLUE)$(BOLD)[$(LIBFT_DIR)]$(RESET)"
-	@printf "$(BLUE) Creating library$(RESET)\n"
-	@$(MAKE) -s -C $(LIBFT_DIR)
 
 %.o: %.c codexion.h
 	@printf "$(DIM)$(BOLD)[$(NAME)]$(RESET)"
