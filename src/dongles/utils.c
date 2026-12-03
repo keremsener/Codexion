@@ -12,14 +12,6 @@
 
 #include "../codexion.h"
 
-static struct timespec	ms_to_timespec(long ms)
-{
-	struct timespec	ts;
-
-	ts.tv_sec = ms / 1000;
-	ts.tv_nsec = (ms % 1000) * 1000000L;
-	return (ts);
-}
 
 void	release_one_dongle(t_dongle *dongle, t_sim *sim)
 {
@@ -40,7 +32,8 @@ void	wait_for_dongle(t_dongle *dongle, t_coder *coder)
 		{
 			if (get_time_ms() >= dongle->available_at)
 				break ;
-			ts = ms_to_timespec(dongle->available_at);
+			ts.tv_sec = dongle->available_at / 1000;
+			ts.tv_nsec = (dongle->available_at % 1000) * 1000000L;
 			pthread_cond_timedwait(&dongle->cond, &dongle->mutex, &ts);
 		}
 		else
