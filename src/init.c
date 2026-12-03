@@ -60,6 +60,7 @@ static int	init_coders(t_sim *sim)
 int	init_sim(t_sim *sim)
 {
 	sim->is_over = 0;
+	sim->next_request_id = 0;
 	sim->dongles = NULL;
 	sim->coders = NULL;
 	sim->start_time = get_time_ms();

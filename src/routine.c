@@ -22,7 +22,7 @@ static int	compile_step(t_coder *coder, t_sim *sim)
 	coder->compile_count++;
 	done = (sim->must_compile > 0 && coder->compile_count >= sim->must_compile);
 	pthread_mutex_unlock(&sim->sim_mutex);
-	print_status(sim, coder->id, "is compiling", 0);
+	print_compile_start(sim, coder->id);
 	smart_sleep(sim->compile_time, sim);
 	release_dongles(coder);
 	return (done);

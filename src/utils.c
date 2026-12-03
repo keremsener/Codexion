@@ -53,3 +53,18 @@ void	print_status(t_sim *sim, int coder_id, char *status, int is_burnout)
 		printf("%ld %d %s\n", get_time_ms() - sim->start_time, coder_id, status);
 	pthread_mutex_unlock(&sim->print_mutex);
 }
+
+void	print_compile_start(t_sim *sim, int coder_id)
+{
+	long	timestamp;
+
+	pthread_mutex_lock(&sim->print_mutex);
+	if (!is_sim_over(sim))
+	{
+		timestamp = get_time_ms() - sim->start_time;
+		printf("%ld %d has taken a dongle\n", timestamp, coder_id);
+		printf("%ld %d has taken a dongle\n", timestamp, coder_id);
+		printf("%ld %d is compiling\n", timestamp, coder_id);
+	}
+	pthread_mutex_unlock(&sim->print_mutex);
+}

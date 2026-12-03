@@ -56,6 +56,7 @@ struct s_sim
 	int				is_edf;
 	long			start_time;
 	int				is_over;
+	long			next_request_id;
 	pthread_mutex_t	sim_mutex;
 	pthread_mutex_t	print_mutex;
 	t_dongle		*dongles;
@@ -66,6 +67,7 @@ long	get_time_ms(void);
 int		is_sim_over(t_sim *sim);
 void	smart_sleep(long duration_ms, t_sim *sim);
 void	print_status(t_sim *sim, int coder_id, char *status, int is_burnout);
+void	print_compile_start(t_sim *sim, int coder_id);
 void	heap_push(t_dongle *dongle, int coder_id, long priority);
 void	heap_pop(t_dongle *dongle);
 void	release_one_dongle(t_dongle *dongle, t_sim *sim);
