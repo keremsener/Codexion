@@ -48,6 +48,23 @@ void	wait_for_dongle(t_dongle *dongle, t_coder *coder)
 	}
 }
 
+int	take_one_dongle(t_dongle *dongle, t_coder *coder)
+{
+	pthread_mutex_lock(&dongle->mutex);
+	heap_push(dongle, coder->id, priority_calculate(coder->sim, coder));
+	wait_for_dongle(dongle, coder);
+	if (is_sim_over(coder->sim))
+	{
+		pthread_mutex_unlock(&dongle->mutex);
+		return (0);
+	}
+	heap_pop(dongle);
+	dongle->is_taken = 1;
+	pthread_mutex_unlock(&dongle->mutex);
+	print_status(coder->sim, coder->id, "has taken a dongle", 0);
+	return (1);
+}
+
 void	release_dongles(t_coder *coder)
 {
 	release_one_dongle(coder->left, coder->sim);

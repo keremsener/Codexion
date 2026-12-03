@@ -13,7 +13,7 @@
 #include "../codexion.h"
 #include <unistd.h>
 
-static long	priority_calculate(t_sim *sim, t_coder *coder)
+long	priority_calculate(t_sim *sim, t_coder *coder)
 {
 	long	value;
 
@@ -24,23 +24,6 @@ static long	priority_calculate(t_sim *sim, t_coder *coder)
 		value = ++sim->next_request_id;
 	pthread_mutex_unlock(&sim->sim_mutex);
 	return (value);
-}
-
-static int	take_one_dongle(t_dongle *dongle, t_coder *coder)
-{
-	pthread_mutex_lock(&dongle->mutex);
-	heap_push(dongle, coder->id, priority_calculate(coder->sim, coder));
-	wait_for_dongle(dongle, coder);
-	if (is_sim_over(coder->sim))
-	{
-		pthread_mutex_unlock(&dongle->mutex);
-		return (0);
-	}
-	heap_pop(dongle);
-	dongle->is_taken = 1;
-	pthread_mutex_unlock(&dongle->mutex);
-	print_status(coder->sim, coder->id, "has taken a dongle", 0);
-	return (1);
 }
 
 static int	handle_single_coder(t_coder *coder, t_dongle *first)
