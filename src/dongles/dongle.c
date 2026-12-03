@@ -36,7 +36,7 @@ static int	handle_single_coder(t_coder *coder, t_dongle *first)
 	return (0);
 }
 
-static int	is_dongle_ready(t_dongle *dongle, t_coder *coder)
+int	is_dongle_ready(t_dongle *dongle, t_coder *coder)
 {
 	return (!dongle->is_taken && dongle->heap_size > 0
 		&& dongle->heap[0].coder_id == coder->id
@@ -54,31 +54,7 @@ static int	take_pair(t_coder *coder, t_dongle *first, t_dongle *second)
 	heap_push(second, coder->id, priority);
 	pthread_mutex_unlock(&second->mutex);
 	pthread_mutex_unlock(&first->mutex);
-	while (!is_sim_over(coder->sim))
-	{
-		pthread_mutex_lock(&first->mutex);
-		pthread_mutex_lock(&second->mutex);
-		if (is_sim_over(coder->sim))
-		{
-			pthread_mutex_unlock(&second->mutex);
-			pthread_mutex_unlock(&first->mutex);
-			return (0);
-		}
-		if (is_dongle_ready(first, coder) && is_dongle_ready(second, coder))
-		{
-			heap_pop(first);
-			heap_pop(second);
-			first->is_taken = 1;
-			second->is_taken = 1;
-			pthread_mutex_unlock(&second->mutex);
-			pthread_mutex_unlock(&first->mutex);
-			return (1);
-		}
-		pthread_mutex_unlock(&second->mutex);
-		pthread_mutex_unlock(&first->mutex);
-		usleep(500);
-	}
-	return (0);
+	return (wait_for_pair(coder, first, second));
 }
 
 int	take_dongles(t_coder *coder)

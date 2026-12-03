@@ -79,5 +79,9 @@ void	*monitor_routine(void *arg);
 int		parse_args(int argc, char *argv[], t_sim *sim);
 int		init_sim(t_sim *sim);
 void	cleanup_sim(t_sim *sim);
+int		take_one_dongle(t_dongle *dongle, t_coder *coder);
+long	priority_calculate(t_sim *sim, t_coder *coder);
+int		wait_for_pair(t_coder *coder, t_dongle *first, t_dongle *second);
+int		is_dongle_ready(t_dongle *dongle, t_coder *coder);
 
 #endif

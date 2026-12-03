@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "../codexion.h"
-
+#include <unistd.h>
 
 void	release_one_dongle(t_dongle *dongle, t_sim *sim)
 {
@@ -62,4 +62,33 @@ void	release_dongles(t_coder *coder)
 {
 	release_one_dongle(coder->left, coder->sim);
 	release_one_dongle(coder->right, coder->sim);
+}
+
+int	wait_for_pair(t_coder *coder, t_dongle *first, t_dongle *second)
+{
+	while (!is_sim_over(coder->sim))
+	{
+		pthread_mutex_lock(&first->mutex);
+		pthread_mutex_lock(&second->mutex);
+		if (is_sim_over(coder->sim))
+		{
+			pthread_mutex_unlock(&second->mutex);
+			pthread_mutex_unlock(&first->mutex);
+			return (0);
+		}
+		if (is_dongle_ready(first, coder) && is_dongle_ready(second, coder))
+		{
+			heap_pop(first);
+			heap_pop(second);
+			first->is_taken = 1;
+			second->is_taken = 1;
+			pthread_mutex_unlock(&second->mutex);
+			pthread_mutex_unlock(&first->mutex);
+			return (1);
+		}
+		pthread_mutex_unlock(&second->mutex);
+		pthread_mutex_unlock(&first->mutex);
+		usleep(500);
+	}
+	return (0);
 }
