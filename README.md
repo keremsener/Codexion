@@ -60,19 +60,20 @@ make re     # Clean and rebuild
 
 ## Blocking cases handled
 
-- **Deadlock prevention:** Each coder acquires its two dongles in a consistent
-  pointer order. This removes circular wait between coders and prevents a
-  deadlock caused by taking the same pair in opposite orders. A single-coder
-  simulation is handled separately because that coder has only one distinct
-  dongle.
+- **Deadlock prevention:** Each coder requests both dongles while locking them
+  in a consistent pointer order. It marks either dongle as taken only when both
+  are available and the request is at the head of both queues. A coder never
+  holds one dongle while waiting for the other. A single-coder simulation is
+  handled separately because that coder has only one distinct dongle.
 - **Waiter ordering:** Each dongle keeps waiting requests in a min-heap. FIFO
-  uses request-time priority, with coder ID as a tie-breaker; EDF uses the
-  coder's burnout deadline. A newly queued request cannot bypass an existing
-  request with a higher queue priority. EDF prioritizes deadlines rather than
-  promising a strict maximum wait time.
+  uses a monotonically increasing request ID, with coder ID as a tie-breaker;
+  EDF uses the coder's burnout deadline. The same priority is used for both
+  dongle queues, so a request must be at the head of both to proceed. EDF
+  prioritizes deadlines rather than promising a strict maximum wait time.
 - **Cooldown:** A released dongle records its next available time. The queue
-  head waits with a timed condition-variable wait until that time, while
-  releases and shutdown notifications can wake waiters earlier.
+  heads are checked together; a request proceeds only after both dongles are
+  available and their cooldowns have elapsed. Waiting coder pairs retry after
+  a short sleep without holding either dongle.
 - **Burnout and completion:** The monitor checks each coder's last compile time
   and compile count while holding the simulation mutex. It checks at roughly
   500-microsecond intervals, so detection is bounded by the polling interval
@@ -90,19 +91,16 @@ make re     # Clean and rebuild
   state, availability time, and request heap. The simulation mutex protects
   `is_over`, compile counts, and last-compile timestamps shared with the
   monitor. A separate print mutex serializes status output.
-- **`pthread_cond_t`:** Each dongle has a condition variable. A coder waits in a
-  predicate loop while the dongle is taken, its request is not at the top of
-  the heap, or cooldown has not elapsed. The wait functions release the dongle
-  mutex while sleeping and reacquire it before checking the predicate again.
-  Rechecking in a loop handles spurious wake-ups and competing waiters.
-  Releasing a dongle broadcasts to its waiters; the monitor broadcasts during
-  shutdown.
+- **`pthread_cond_t`:** Each dongle has a condition variable, and releases and
+  shutdown broadcast notifications on it. Multi-coder pair requests retry
+  their shared availability predicate after a short sleep, with neither
+  dongle locked while they wait.
 - **Communication with the monitor:** A coder updates `last_compile` and
   `compile_count` under the simulation mutex. The monitor reads those fields
   under the same mutex, so it cannot observe a partially updated state. The
   monitor sets `is_over` under that mutex; coders check it through the same
-  synchronization path and sleeping coders are notified through the dongle
-  condition variables.
+  synchronization path. Pair-request loops check the shutdown state on each
+  retry; the monitor also broadcasts to dongle condition variables at shutdown.
 - **Custom events:** There is no separate custom event abstraction in this
   implementation. Condition variables provide notifications, and the shared
   state predicates protected by mutexes determine whether a woken thread may
